@@ -3,29 +3,24 @@ package lab3.model;
 import java.math.BigDecimal;
 import java.util.regex.Pattern;
 
-/** Проверка параметров на сервере: JavaScript в браузере можно обойти. */
 public final class PointParser {
-    // до 2 цифр в целой части и до 10 после запятой
+
     private static final Pattern NUMBER = Pattern.compile("[+-]?[0-9]{1,2}([.,][0-9]{1,10})?");
 
     private PointParser() { }
 
-    /** X из текстового поля: от -3 до 5. */
     public static BigDecimal parseX(String text) {
         return inRange(number(text, "X"), -3, 5, "X");
     }
 
-    /** Y из кнопок: целое число от -5 до 3. */
     public static BigDecimal parseY(String text) {
         return integer(inRange(number(text, "Y"), -5, 3, "Y"), "Y");
     }
 
-    /** R из checkbox: целое число от 1 до 5. */
     public static BigDecimal parseR(String text) {
         return integer(inRange(number(text, "R"), 1, 5, "R"), "R");
     }
 
-    /** Координата клика: любое число в пределах картинки (от -6 до 6). */
     public static BigDecimal parseClick(String text, String name) {
         return inRange(number(text, name), -6, 6, name);
     }
