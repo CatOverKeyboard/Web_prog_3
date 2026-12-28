@@ -5,7 +5,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** Одна проверка: точка, радиус, результат и время. */
 public class CheckResult implements Serializable {
     private static final long serialVersionUID = 1L;
 
