@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.math.BigDecimal;
 
-/** Проверяет точку, сохраняет результат в bean и формирует HTML-страницу. */
 public class AreaCheckServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
@@ -59,7 +58,6 @@ public class AreaCheckServlet extends HttpServlet {
         return new CheckResult(x, y, r, AreaChecker.isHit(x, y, r));
     }
 
-    /** Берёт bean из сессии; если его ещё нет, создаёт. */
     private ResultsBean getResults(HttpSession session) {
         synchronized (session.getId().intern()) {
             ResultsBean results = (ResultsBean) session.getAttribute("results");
