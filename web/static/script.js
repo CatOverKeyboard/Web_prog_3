@@ -8,11 +8,10 @@ const rBoxes = document.querySelectorAll('input[name="r"]');
 const canvas = document.getElementById("plot");
 const ctx = canvas.getContext("2d");
 
-const LIMIT = 6;                              // оси от -6 до 6
-const SCALE = canvas.width / (2 * LIMIT);     // пикселей в единице
+const LIMIT = 6;                              
+const SCALE = canvas.width / (2 * LIMIT);     
 const CENTER = canvas.width / 2;
 
-// ---------- Форма ----------
 
 function getR() {
     const checked = document.querySelector('input[name="r"]:checked');
@@ -48,7 +47,6 @@ yButtons.forEach(button => button.addEventListener("click", () => {
     validateY();
 }));
 
-// Радиус у области один: новый флажок снимает старый
 rBoxes.forEach(box => box.addEventListener("change", () => {
     rBoxes.forEach(other => { if (other !== box) other.checked = false; });
     showError("r-error", "");
@@ -59,11 +57,10 @@ rBoxes.forEach(box => box.addEventListener("change", () => {
 xInput.addEventListener("input", validateX);
 
 form.addEventListener("submit", event => {
-    const results = [validateX(), validateY(), validateR()];   // показать все ошибки сразу
+    const results = [validateX(), validateY(), validateR()];   
     if (results.includes(false)) event.preventDefault();
 });
 
-// ---------- Клик по графику ----------
 
 canvas.addEventListener("click", async event => {
     const r = getR();
@@ -71,7 +68,7 @@ canvas.addEventListener("click", async event => {
         showError("plot-message", "Невозможно определить координаты: выберите R");
         return;
     }
-    // canvas может быть сжат через CSS, поэтому берём реальный размер
+
     const box = canvas.getBoundingClientRect();
     const x = ((event.clientX - box.left) / box.width * 2 - 1) * LIMIT;
     const y = (1 - (event.clientY - box.top) / box.height * 2) * LIMIT;
@@ -80,13 +77,12 @@ canvas.addEventListener("click", async event => {
     try {
         const response = await fetch(form.action + "?" + params);
         if (!response.ok) throw new Error("HTTP " + response.status);
-        location.href = form.action;          // новая точка придёт из bean
+        location.href = form.action; 
     } catch (error) {
         showError("plot-message", "Не удалось проверить точку: " + error.message);
     }
 });
 
-// ---------- Рисование ----------
 
 const px = x => CENTER + x * SCALE;
 const py = y => CENTER - y * SCALE;
@@ -102,11 +98,11 @@ function drawArea(r) {
     ctx.fillStyle = "#5096f8";
     ctx.beginPath();
     ctx.moveTo(px(-r / 2), py(0));
-    ctx.lineTo(px(-r / 2), py(r));                                  // прямоугольник
+    ctx.lineTo(px(-r / 2), py(r));                               
     ctx.lineTo(px(0), py(r));
-    ctx.arc(px(0), py(0), r * SCALE, -Math.PI / 2, 0);              // четверть круга
+    ctx.arc(px(0), py(0), r * SCALE, -Math.PI / 2, 0);         
     ctx.lineTo(px(r / 2), py(0));
-    ctx.lineTo(px(0), py(-r));                                      // треугольник
+    ctx.lineTo(px(0), py(-r));                                
     ctx.lineTo(px(0), py(0));
     ctx.closePath();
     ctx.fill();
@@ -135,7 +131,7 @@ function drawAxes(r) {
     ctx.fillText("y", CENTER + 10, 14);
 
     const marks = [["-R", -r], ["R", r]];
-    if (r > 1) marks.push(["-R/2", -r / 2], ["R/2", r / 2]);        // при R = 1 подписи не помещаются
+    if (r > 1) marks.push(["-R/2", -r / 2], ["R/2", r / 2]); 
     for (const [text, value] of marks) {
         line(px(value), CENTER - 4, px(value), CENTER + 4);
         line(CENTER - 4, py(value), CENTER + 4, py(value));
@@ -146,7 +142,7 @@ function drawAxes(r) {
     }
 }
 
-/** Точки берём из таблицы, которую сервер построил по bean. Показываем точки для выбранного R. */
+
 function drawPoints(r) {
     document.querySelectorAll("#results tr[data-x]").forEach(row => {
         if (Number(row.dataset.r) !== r) return;
@@ -163,7 +159,7 @@ function drawPoints(r) {
 function draw() {
     const r = getR();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawArea(r || 4);          // R не выбран: общий вид области
+    drawArea(r || 4);        
     drawAxes(r || 4);
     if (r !== null) drawPoints(r);
 }
