@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!-- Данные для шапки: впишите свои -->
+    <context-param>
+        <param-name>student</param-name>
+        <param-value>ВАШЕ ФИО</param-value>
+    </context-param>
+    <context-param>
+        <param-name>group</param-name>
+        <param-value>ВАША ГРУППА</param-value>
+    </context-param>
+    <context-param>
+        <param-name>variant</param-name>
+        <param-value>17576883</param-value>
+    </context-param>
+
+    <servlet>
+        <servlet-name>ControllerServlet</servlet-name>
+        <servlet-class>lab3.servlets.ControllerServlet</servlet-class>
+    </servlet>
+    <!-- "" - корень приложения (/lab3/) -->
+    <servlet-mapping>
+        <servlet-name>ControllerServlet</servlet-name>
+        <url-pattern></url-pattern>
+        <url-pattern>/controller</url-pattern>
+    </servlet-mapping>
+
+    <!-- Нет servlet-mapping: напрямую из браузера вызвать нельзя -->
+    <servlet>
+        <servlet-name>AreaCheckServlet</servlet-name>
+        <servlet-class>lab3.servlets.AreaCheckServlet</servlet-class>
+    </servlet>
+</web-app>
